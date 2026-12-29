@@ -1,0 +1,391 @@
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 24px;
+}
+
+nav > a:first-child img {
+    width: 130px;
+    height: auto;
+    display: block;
+}
+
+nav > ul {
+    display: flex;
+    list-style:none;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+nav > ul > li > a, nav > ul > li > details > summary {
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+nav > ul > li > details > summary {
+    cursor: pointer;
+}
+
+nav > a:last-child {
+    display: inline-block;
+    background-color: #b51e23;
+    color: white;
+    padding: 12px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    white-space: nowrap;
+    border-radius: 4px;
+}
+
+main > section {
+    position: relative;
+    overflow: hidden;
+    height: 500px;
+}
+
+
+
+.slide {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    top: 0;
+    left: 0;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+#anterior-slide,
+#proximo-slide {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    cursor: pointer;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#anterior-slide {
+    left: 16px;
+}
+
+#proximo-slide {
+    right: 16px;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.slide::before {
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.68) 0%,
+        rgba(0, 0, 0, 0.4) 55%,
+        rgba(0, 0, 0, 0.08) 100%
+    );
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+}
+
+.conteudo-slide {
+    color: white;
+    font-family: Arial, sans-serif;
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    right: 8%;
+    transform: translateY(-50%);
+    z-index: 2;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.conteudo-slide > p:first-child {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin: 0 0 22px;
+    text-transform: uppercase;
+}
+
+.conteudo-slide > p:first-child::after {
+    background-color: #d52327;
+    content: "";
+    display: block;
+    height: 3px;
+    margin-top: 12px;
+    width: 72px;
+}
+
+.conteudo-slide h1 {
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1.08;
+    margin: 0;
+    width: 780px;
+}
+
+.conteudo-slide h1 strong {
+    color: #ff817b;
+    font-weight: 700;
+}
+
+.conteudo-slide > p:not(:first-child) {
+    font-size: 20px;
+    line-height: 1.45;
+    margin: 18px 0 0;
+    width: 620px;
+}
+
+.conteudo-slide > a {
+    border: 1px solid transparent;
+    border-radius: 4px;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 24px 10px 0 0;
+    padding: 13px 18px;
+    text-decoration: none;
+    text-shadow: none;
+    transition: background-color 150ms ease, border-color 150ms ease,
+        color 150ms ease, transform 150ms ease;
+}
+
+.conteudo-slide > a:first-of-type {
+    background-color: #d52327;
+    color: white;
+}
+
+.conteudo-slide > a:first-of-type:hover {
+    background-color: #a91f24;
+    transform: translateY(-2px);
+}
+
+.conteudo-slide > a + a {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.8);
+    color: white;
+}
+
+.conteudo-slide > a + a:hover {
+    background-color: white;
+    color: #252525;
+}
+
+.conteudo-slide > a:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .conteudo-slide > a {
+        transition: none;
+    }
+}
+
+.menu-sobre {
+    position: relative;
+}
+
+.painel-sobre {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    width: 320px;
+    padding: 20px;
+    background-color: white;
+    border-top: 3px solid #d52327;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.menu-servicos {
+    position: relative;
+}
+
+.painel-servicos {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    width: 780px;
+    padding: 20px;
+    background-color: white;
+    border-top: 3px solid #d52327;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.painel-sobre,
+.painel-servicos {
+    color: #252525;
+    font-family: Arial, sans-serif;
+}
+
+.painel-sobre h2,
+.painel-servicos h2 {
+    color: #a91f24;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    margin: 0 0 12px;
+}
+
+.painel-sobre > h2:not(:first-child) {
+    border-top: 1px solid #e8e1de;
+    margin-top: 16px;
+    padding-top: 14px;
+}
+
+.painel-sobre ul,
+.painel-servicos ul {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.painel-sobre li > a,
+.painel-servicos li > a {
+    border-radius: 8px;
+    color: #252525;
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: 8px 10px;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.painel-sobre li > a:hover,
+.painel-servicos li > a:hover {
+    background-color: #fff3f2;
+    color: #a91f24;
+}
+
+.painel-sobre li > a:focus-visible,
+.painel-servicos li > a:focus-visible {
+    outline: 2px solid #a91f24;
+    outline-offset: 2px;
+}
+
+.painel-sobre li p,
+.painel-servicos li p {
+    color: #6b6867;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 4px 0 0;
+}
+
+.painel-servicos .grupo-servicos {
+    padding: 0 14px;
+}
+
+.painel-servicos .grupo-servicos:not(:last-child) {
+    border-right: 1px solid #e8e1de;
+}
+
+.painel-servicos h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+details[open] > .painel-sobre,
+details[open] > .painel-servicos {
+    animation: dropdown-enter 180ms ease-out both;
+    transform-origin: top left;
+}
+
+@keyframes dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    details[open] > .painel-sobre,
+    details[open] > .painel-servicos {
+        animation-duration: 0.01ms;
+    }
+}
+
+.whatsapp-flutuante {
+    align-items: center;
+    background-color: #128c7e;
+    border-radius: 999px;
+    bottom: 24px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    color: white;
+    display: inline-flex;
+    font: 600 14px Arial, sans-serif;
+    gap: 10px;
+    padding: 10px 18px 10px 12px;
+    position: fixed;
+    right: 24px;
+    text-decoration: none;
+    transition: background-color 160ms ease, box-shadow 160ms ease,
+        transform 160ms ease;
+    z-index: 1000;
+}
+
+.whatsapp-flutuante::before {
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    content: "\260E";
+    display: inline-flex;
+    font-size: 18px;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+}
+
+.whatsapp-flutuante:hover {
+    background-color: #075e54;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    transform: translateY(-2px);
+}
+
+.whatsapp-flutuante:focus-visible {
+    outline: 3px solid #252525;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .whatsapp-flutuante {
+        transition: none;
+    }
+}

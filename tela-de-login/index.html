@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="midea/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+    <title>Grupo Ninga | Entrar</title>
+</head>
+<body>
+    <main class="auth-layout">
+        <section class="brand-panel" aria-label="Grupo Ninga">
+            <div class="brand-mark">
+                <img src="midea/img/Grupo_Ninga_horizontal_fundo_escuro.png"
+                     alt="Grupo Ninga"
+                     class="brand-logo">
+            </div>
+            <div class="brand-content">
+                <span class="brand-kicker">Grupo Ninga</span>
+                <p>Negócios, soluções e proximidade.</p>
+            </div>
+            <div class="brand-art" aria-hidden="true">
+                <span class="art-ring art-ring-one"></span>
+                <span class="art-ring art-ring-two"></span>
+            </div>
+        </section>
+
+        <section class="auth-card">
+            <div class="auth-heading">
+                <span class="auth-label">Área de acesso</span>
+                <h1 id="form-title">Faça login na sua conta da Ninga</h1>
+                <p id="form-description">Insira os seus dados abaixo</p>
+            </div>
+
+            <form action="" id="entrar">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"
+                       placeholder="nome@exemplo.com" autocomplete="email" required>
+
+                <label for="password">Palavra-passe</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Introduza a palavra-passe"
+                       autocomplete="current-password" required>
+
+                <button type="submit" class="primary-button">Entrar</button>
+            </form>
+
+            <form action="" hidden id="criarconta">
+                <label for="name">Nome</label>
+                <input type="text" id="name" name="name"
+                       placeholder="O seu nome" autocomplete="name" required>
+
+                <label for="email_criar">Email</label>
+                <input type="email" id="email_criar" name="email"
+                       placeholder="nome@exemplo.com" autocomplete="email" required>
+
+                <label for="password_criar">Palavra-passe</label>
+                <input type="password" id="password_criar" name="password"
+                       placeholder="Crie uma palavra-passe"
+                       autocomplete="new-password" required>
+
+                <label for="confirm-password">Confirmar palavra-passe</label>
+                <input type="password" id="confirm-password" name="confirm-password"
+                       placeholder="Repita a palavra-passe"
+                       autocomplete="new-password" required>
+
+                <button type="submit" class="primary-button">Criar Conta</button>
+            </form>
+
+            <p class="form-switch">
+                <span id="form-switch-text">Não tem uma conta?</span>
+                <button type="button" id="form-switch-button">Criar Conta</button>
+            </p>
+        </section>
+    </main>
+</body>
+</html>
